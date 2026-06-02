@@ -1,11 +1,13 @@
 package CM2;
 import java.util.Scanner;
+
 public class AntrianRoyalDelish {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         DoubleLinkedListPembeli antrianPembeli = new DoubleLinkedListPembeli();
         DoubleLinkedListPesanan daftarPesanan = new DoubleLinkedListPesanan();
         int pilihan;
+        
         do {
             System.out.println("\n========================================");
             System.out.println("   SISTEM ANTRIAN ROYAL DELISH    ");
@@ -13,12 +15,17 @@ public class AntrianRoyalDelish {
             System.out.println("1. Tambah Antrian");
             System.out.println("2. Cetak Antrian");
             System.out.println("3. Hapus Antrian dan Pesan");
-            System.out.println("4. Laporan Pesanan");
-            System.out.println("5. Keluar");
+            System.out.println("4. Laporan Pesanan (Urut Nama)");
+            System.out.println("5. Hitung Total Pendapatan");
+            System.out.println("6. Hapus Pesanan Tertentu (by Kode)");
+            System.out.println("7. Cari Pembeli (by Nama)");  // <-- MENU BARU L3
+            System.out.println("8. Urutkan Antrian Pembeli"); // <-- MENU BARU L3
+            System.out.println("9. Keluar");
             System.out.println("==========================================");
             System.out.print("Pilih menu: ");
             pilihan = sc.nextInt();
             sc.nextLine();
+            
             switch (pilihan) {
                 case 1:
                     tambahAntrian(sc, antrianPembeli);
@@ -34,14 +41,33 @@ public class AntrianRoyalDelish {
                     daftarPesanan.print();
                     break;
                 case 5:
+                    hitungTotalPendapatan(daftarPesanan);
+                    break;
+                case 6:
+                    System.out.print("\nMasukkan Kode Pesanan yang ingin dihapus: ");
+                    int kodeHapus = sc.nextInt();
+                    sc.nextLine();
+                    daftarPesanan.hapusPesanan(kodeHapus);
+                    break;
+                case 7:
+                    System.out.print("\nMasukkan nama pembeli yang dicari: ");
+                    String namaCari = sc.nextLine();
+                    antrianPembeli.cariPembeli(namaCari);
+                    break;
+                case 8: 
+                    antrianPembeli.sortAntrian();
+                    antrianPembeli.print(); // Cetak otomatis setelah diurutkan
+                    break;
+                case 9:
                     System.out.println("Terima kasih! Program selesai.");
                     break;
                 default:
                     System.out.println("Pilihan tidak valid!");
             }
-        } while (pilihan != 5);   
+        } while (pilihan != 9);   
         sc.close();
     }
+    
     public static void tambahAntrian(Scanner sc, DoubleLinkedListPembeli antrianPembeli) {
         System.out.println("\n=== TAMBAH ANTRIAN ===");
         System.out.print("Nama Pembeli: ");
@@ -50,6 +76,7 @@ public class AntrianRoyalDelish {
         String noHp = sc.nextLine();   
         antrianPembeli.addLast(nama, noHp);
     }
+    
     public static void hapusAntrianDanPesan(Scanner sc, DoubleLinkedListPembeli antrianPembeli, DoubleLinkedListPesanan daftarPesanan) {
         if (antrianPembeli.isEmpty()) {
             System.out.println("Antrian kosong! Tidak ada yang bisa dihapus.");
@@ -70,5 +97,21 @@ public class AntrianRoyalDelish {
             sc.nextLine(); 
             daftarPesanan.addLast(kodePesanan, namaPesanan, harga, pembeli.namaPembeli);
         }
+    }
+
+    public static void hitungTotalPendapatan(DoubleLinkedListPesanan daftarPesanan) {
+        if (daftarPesanan.isEmpty()) {
+            System.out.println("Belum ada pendapatan. Daftar pesanan kosong!");
+            return;
+        }
+        Pesanan current = daftarPesanan.head;
+        int total = 0;
+        while (current != null) {
+            total += current.harga;
+            current = current.next;
+        }
+        System.out.println("\n========================================");
+        System.out.println("TOTAL PENDAPATAN SAAT INI: Rp " + total);
+        System.out.println("========================================");
     }
 }

@@ -6,7 +6,7 @@ public class Pesanan {
     int harga;
     String namaPembeli;
     Pesanan next;
-    Pesanan prev;
+    Pesanan prev; // <-- Pointer prev untuk Double Linked List
     
     public Pesanan(int kodePesanan, String namaPesanan, int harga, String namaPembeli) {
         this.kodePesanan = kodePesanan;
@@ -14,6 +14,6 @@ public class Pesanan {
         this.harga = harga;
         this.namaPembeli = namaPembeli;
         this.next = null;
-        this.prev = null;
+        this.prev = null; // Diinisialisasi dengan null 
     }
 }
